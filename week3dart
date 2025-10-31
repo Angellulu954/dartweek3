@@ -1,0 +1,121 @@
+// DART WEEK 3 - OOP Assignment
+// Demonstrating: Encapsulation, Inheritance, Polymorphism, and Abstraction
+
+// -----------------------------
+// 1. ABSTRACTION
+// -----------------------------
+
+// Abstract class representing a generic Account
+abstract class Account {
+  // Abstract method
+  void accountInfo();
+
+  // Concrete method (shared among all subclasses)
+  void welcomeMessage() {
+    print("Welcome to Dart Bank!");
+  }
+}
+
+// -----------------------------
+// 2. ENCAPSULATION
+// -----------------------------
+
+class BankAccount extends Account {
+  // Private variable (encapsulated)
+  double _balance = 0.0;
+
+  // Constructor
+  BankAccount(this._balance);
+
+  // Getter (controlled access)
+  double get balance => _balance;
+
+  // Setter (controlled modification)
+  set balance(double amount) {
+    if (amount >= 0) {
+      _balance = amount;
+    } else {
+      print("Invalid amount. Balance cannot be negative.");
+    }
+  }
+
+  // Public method to deposit money
+  void deposit(double amount) {
+    if (amount > 0) {
+      _balance += amount;
+      print("Deposited: \$${amount.toStringAsFixed(2)}");
+    } else {
+      print("Deposit amount must be greater than zero.");
+    }
+  }
+
+  // Public method to withdraw money
+  void withdraw(double amount) {
+    if (amount > 0 && amount <= _balance) {
+      _balance -= amount;
+      print("Withdrew: \$${amount.toStringAsFixed(2)}");
+    } else {
+      print("Invalid withdrawal amount.");
+    }
+  }
+
+  // Abstract method implementation
+  @override
+  void accountInfo() {
+    print("This is a general bank account with balance: \$${_balance.toStringAsFixed(2)}");
+  }
+}
+
+// -----------------------------
+// 3. INHERITANCE & POLYMORPHISM
+// -----------------------------
+
+// Subclass 1 - Savings Account
+class SavingsAccount extends BankAccount {
+  double interestRate;
+
+  SavingsAccount(double balance, this.interestRate) : super(balance);
+
+  // Method overriding (Polymorphism)
+  @override
+  void accountInfo() {
+    print("Savings Account with interest rate: $interestRate% and balance: \$${balance.toStringAsFixed(2)}");
+  }
+}
+
+// Subclass 2 - Current Account
+class CurrentAccount extends BankAccount {
+  double overdraftLimit;
+
+  CurrentAccount(double balance, this.overdraftLimit) : super(balance);
+
+  // Method overriding (Polymorphism)
+  @override
+  void accountInfo() {
+    print("Current Account with overdraft limit: \$${overdraftLimit.toStringAsFixed(2)} and balance: \$${balance.toStringAsFixed(2)}");
+  }
+}
+
+// -----------------------------
+// MAIN FUNCTION
+// -----------------------------
+void main() {
+  // Encapsulation example
+  BankAccount general = BankAccount(1000);
+  general.deposit(500);
+  general.withdraw(300);
+  print("Current Balance: \$${general.balance.toStringAsFixed(2)}");
+  general.accountInfo();
+
+  print("\n--- Inheritance and Polymorphism ---");
+  // Inheritance and Polymorphism
+  SavingsAccount savings = SavingsAccount(2000, 3.5);
+  savings.accountInfo();
+
+  CurrentAccount current = CurrentAccount(5000, 1000);
+  current.accountInfo();
+
+  print("\n--- Abstraction ---");
+  // Abstraction demonstration
+  general.welcomeMessage();
+}
